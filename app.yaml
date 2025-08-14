@@ -1,0 +1,15 @@
+service: chatmay
+env: flex
+runtime_config:
+  operating_system: 'ubuntu22'
+  runtime_version: '21'
+runtime: java
+
+handlers:
+  - url: /static
+    static_dir: src/main/resources/static
+  - url: /
+    static_files: src/main/resources/static/index.html
+    upload: src/main/resources/static/index.html
+  - url: /.*
+    script: auto
